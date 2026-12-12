@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtbound"
+version = "0.1.0"
+description = "Worst-case response times for QNX 8.0 message-passing systems, with replay, fixes and an on-target probe"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "BSD-3-Clause" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Embedded Systems",
+]
+
+[project.scripts]
+rtbound = "rtbound.cli:main"
+
+[tool.setuptools]
+packages = ["rtbound"]
