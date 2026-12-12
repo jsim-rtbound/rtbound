@@ -1,0 +1,23 @@
+name: rtbound
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install . pytest
+      - name: Tests (textbook, examples, soundness sweep, probe compile check)
+        run: python -m pytest -q -s
+      - name: Cobot example must report the servo-loop miss
+        run: |
+          set +e
+          rtbound check examples/cobot.ini --why servo_loop
+          test $? -eq 1
+      - name: The two-thread log server must meet every deadline
+        run: rtbound check examples/cobot_pool.ini
